@@ -1,0 +1,113 @@
+/* Stilul pentru printare (etapa 3). nav.css e incarcat doar pentru "screen",
+   deci la printare meniul ramane o lista obisnuita. */
+
+/* paginile din stanga si din dreapta au margini diferite */
+@page :left{
+    margin-left:2cm;
+    margin-right:1cm;
+}
+@page :right{
+    margin-left:1cm;
+    margin-right:2cm;
+}
+
+body{
+    padding:0;
+    background-color:white;
+    color:black;
+}
+
+/* watermark cu numele, pe fiecare pagina (position:fixed se repeta la printare) */
+body::after{
+    content:"Osiceanu\A Matei";
+    white-space:pre;
+    position:fixed;
+    left:20%;
+    top:45%;
+    width:60%;
+    height:10%;
+    text-align:center;
+    font-size:1.6rem;
+    line-height:1.2;
+    font-weight:bold;
+    /* opacitatea e pe culoare, nu pe element */
+    color:rgba(0, 0, 0, 0.3);
+}
+
+/* bannerul: dreapta-sus pe prima pagina, jumatate din latimea continutului */
+#banner{
+    position:absolute;
+    top:0;
+    right:0;
+    width:50%;
+    margin:0;
+    padding:0.3rem;
+    text-align:center;
+    color:black;
+    border:4px double black;
+}
+
+/* titlul site-ului centrat, pe prima pagina, sub banner */
+header{
+    background-color:white;
+    border:none;
+    box-shadow:none;
+    padding-top:3rem;
+}
+header h1{
+    color:black;
+    text-align:center;
+}
+
+/* meniul ca lista neordonata, cu subliste; dupa el incepe o pagina noua */
+#hamburger, #ch-menu{
+    display:none;
+}
+nav{
+    page-break-after:always;
+}
+nav ul{
+    display:block;
+    list-style-type:disc;
+}
+nav li{
+    display:list-item;
+}
+
+/* inaintea footerului incepe o pagina noua */
+footer{
+    page-break-before:always;
+    background-color:white;
+    color:black;
+    border:none;
+}
+
+/* elementele media si descrierile lor sunt ascunse, la fel si linkul catre inceputul paginii */
+img, picture, figure, figcaption, map, audio, video, iframe, embed, .container-iframe, #link-top{
+    display:none;
+}
+/* textele si sectiunile care tin doar de elementele media ascunse */
+.descriere-media, #degustari, #harta{
+    display:none;
+}
+
+/* gridul devine block, ca zonele sa nu fie taiate intre pagini */
+#grid-pagina{
+    display:block;
+}
+#grid-pagina>section, #grid-pagina>div{
+    box-shadow:none;
+    margin-bottom:1rem;
+}
+#grid-pagina>section, #diverse>section{
+    page-break-inside:avoid;
+}
+.container-tabel{
+    overflow-x:visible;
+}
+
+/* linkurile arata ca textul obisnuit */
+a, main a, footer a{
+    color:inherit;
+    text-decoration:none;
+}

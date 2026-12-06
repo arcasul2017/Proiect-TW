@@ -1,0 +1,103 @@
+/* Resetare CSS (bonus etapa 2), pornind de la https://meyerweb.com/eric/tools/css/reset/
+   Intai sterg stilurile implicite ale browserului, apoi le redefinesc eu.
+   Doar html si body au dimensiuni fixe (px), restul sunt in unitati relative. */
+
+html{
+    font-size:18px;
+}
+
+body{
+    margin:0;
+    padding:0;
+    min-width:300px;
+    line-height:1.5;
+
+    /* spatierile depind una de alta, de aceea sunt calculate din --rs-spatiu */
+    --rs-spatiu:1rem;
+    --rs-spatiu-mic:calc(var(--rs-spatiu) / 2);
+    --rs-indentare:calc(var(--rs-spatiu) * 2);
+}
+
+*{
+    box-sizing:border-box;
+}
+
+/* 1. stergerea stilurilor implicite */
+h1, h2, h3, h4, h5, h6, p, blockquote, figure, figcaption,
+dl, dt, dd, ol, ul, li, table, caption, thead, tbody, tfoot, tr, th, td,
+address, details, summary, hgroup{
+    margin:0;
+    padding:0;
+    border:0;
+}
+
+/* 2. redefinirea dimensiunilor de text */
+h1{
+    font-size:2.4rem;
+}
+h2{
+    font-size:1.6rem;
+}
+h3{
+    font-size:1.25rem;
+}
+h1, h2, h3{
+    line-height:1.2;
+    margin-bottom:var(--rs-spatiu-mic);
+}
+small{
+    font-size:0.8em;
+}
+
+/* 3. redefinirea spatierilor */
+p, blockquote, figure, dl, ol, ul, table, details{
+    margin-bottom:var(--rs-spatiu);
+}
+blockquote{
+    margin-left:var(--rs-indentare);
+    margin-right:var(--rs-indentare);
+}
+dd{
+    margin-left:var(--rs-indentare);
+}
+
+/* 4. stilurile bold si italic */
+b, strong, dt, th{
+    font-weight:700;
+}
+i, em, dfn, cite{
+    font-style:italic;
+}
+address{
+    font-style:normal;
+}
+
+/* 5. bulleturile si indicii listelor */
+ul, ol{
+    padding-left:var(--rs-indentare);
+}
+ul{
+    list-style-type:square;
+}
+ol{
+    list-style-type:decimal;
+}
+
+/* 6. tabele */
+table{
+    border-collapse:separate;
+    border-spacing:0;
+}
+th, td{
+    padding:var(--rs-spatiu-mic);
+    text-align:left;
+    vertical-align:middle;
+}
+
+/* 7. imagini si linkuri */
+img{
+    border:0;
+}
+a{
+    text-decoration:underline;
+}

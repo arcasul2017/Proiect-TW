@@ -1,0 +1,38 @@
+/* Ecran mic (sub 700px) */
+
+html{
+    font-size:14px;
+}
+
+body{
+    --spatiere-pagina:0.5rem;
+    --spatiu-grid:0.6rem;
+    --padding-zona:0.8rem;
+}
+
+/* nu mai exista coloane: zonele sunt una sub alta */
+#grid-pagina{
+    grid-template-columns:1fr;
+    grid-template-areas:"z-prezentare"
+                        "z-tabel"
+                        "z-calendar"
+                        "z-anunturi"
+                        "z-utilizatori"
+                        "z-statistici"
+                        "z-server"
+                        "z-diverse";
+}
+
+/* elementele media ocupa toata latimea zonei */
+figure img, iframe, embed, audio, .container-iframe{
+    width:100%;
+    min-width:200px;
+}
+#img-sticla{
+    width:50%;
+}
+
+/* pe ecran mic animatiile sunt dezactivate (iconul animat sta pe loc) */
+.fa-shake{
+    animation:none;
+}

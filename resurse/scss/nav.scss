@@ -1,0 +1,276 @@
+/* Meniul site-ului (etapa 3). Se compileaza in ../css/nav.css:
+   sass resurse/scss/nav.scss resurse/css/nav.css */
+
+// variabile SASS pentru valorile care se repeta
+$inaltime-buton: 2.5rem;
+$durata: 0.4s;
+$nr-bare: 3;          // barele din hamburger
+$t-intarziere: 300ms; // diferenta dintre animatiile barelor
+$ecran-mediu: 1000px;
+$ecran-mic: 700px;
+
+// culorile meniului depind de schema cromatica, deci sunt variabile CSS in body
+body {
+    --cl-meniu-fundal: var(--cl-inchisa);
+    --cl-meniu-text: var(--cl-pal);
+    --cl-meniu-hover: var(--cl-baza);
+    --cl-submeniu-hover: var(--cl-baza);
+    --cl-meniu-umbra: var(--cl-piersica);
+    --cl-bara-start: var(--cl-corai);
+    --cl-bara-mijloc: var(--cl-roze);
+}
+
+// cod comun pentru toate "butoanele" din meniu
+%buton-meniu {
+    display: block;
+    height: $inaltime-buton;
+    line-height: $inaltime-buton;
+    padding: 0 1rem;
+    color: var(--cl-meniu-text);
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all $durata linear;
+}
+
+// cod comun pentru cele doua liste (meniu si submeniu)
+%lista-meniu {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: var(--cl-meniu-fundal);
+}
+
+nav {
+    background-color: var(--cl-meniu-fundal);
+}
+
+// pe ecran mare si mediu hamburgerul nu se vede
+#hamburger, #ch-menu {
+    display: none;
+}
+
+ul.meniu {
+    @extend %lista-meniu;
+    display: flex;
+
+    // optiunile principale
+    > li {
+        position: relative;
+
+        > a, > div {
+            @extend %buton-meniu;
+            // umbra textului sta ascunsa deasupra lui
+            text-shadow: 0 (-$inaltime-buton) 0.2rem transparent;
+        }
+
+        &:hover {
+            > a, > div {
+                background-color: var(--cl-meniu-hover);
+                // umbra aluneca de sus pana se aliniaza cu textul
+                text-shadow: 0 0 0 var(--cl-meniu-umbra);
+            }
+
+            // submeniul se scaleaza pe verticala de la 0 la inaltimea lui
+            > ul {
+                transform: scaleY(1);
+            }
+        }
+    }
+
+    // submeniul
+    ul {
+        @extend %lista-meniu;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        min-width: 100%;
+        z-index: 10;
+        transform: scaleY(0);
+        transform-origin: center top;
+        transition: transform $durata linear;
+
+        li {
+            transition: background-color $durata linear;
+
+            a {
+                @extend %buton-meniu;
+
+                // linia cu care se subliniaza treptat suboptiunea
+                &::after {
+                    content: "";
+                    display: block;
+                    width: 0;
+                    height: 0.12rem;
+                    margin-top: -0.5rem;
+                    background-color: var(--cl-meniu-text);
+                    transition: width $durata linear;
+                }
+            }
+
+            &:hover {
+                background-color: var(--cl-submeniu-hover);
+
+                a::after {
+                    width: 100%;
+                }
+            }
+        }
+    }
+}
+
+/* ---------- ecran mediu: text mai mic, raman doar iconurile ---------- */
+@media screen and (max-width: $ecran-mediu) {
+    ul.meniu {
+        font-size: 0.85rem;
+
+        > li > a, > li > div {
+            font-size: 1.1rem;
+
+            .text-meniu {
+                display: none;
+            }
+        }
+    }
+}
+
+/* ---------- ecran mic: meniu hamburger ---------- */
+@media screen and (max-width: $ecran-mic) {
+    #hamburger {
+        display: block;
+        position: relative;
+        width: 2.2rem;
+        height: 2rem;
+        margin-left: 0.5rem;
+        cursor: pointer;
+
+        // cele 3 bare, pozitionate absolut in container
+        span {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 16%;
+            border-radius: 0.2rem;
+            background-color: var(--cl-meniu-text);
+            animation: aparitie-bara 0.9s linear backwards;
+
+            // pozitia si intarzierea fiecarei bare
+            @for $i from 1 through $nr-bare {
+                &:nth-child(#{$i}) {
+                    top: 14% + ($i - 1) * 28%;
+                    animation-delay: ($i - 1) * $t-intarziere;
+                }
+            }
+        }
+    }
+
+    ul.meniu {
+        display: none;
+
+        > li {
+            > a, > div {
+                text-align: center;
+                font-size: 1rem;
+                // literele pornesc comprimate si se departeaza
+                animation: departare-litere 0.8s linear both;
+
+                .text-meniu {
+                    display: inline;
+                }
+
+                // raman doar textele; iconul se vede doar la prima pagina
+                i {
+                    display: none;
+                }
+            }
+
+            // optiunea pentru prima pagina devine o casuta
+            &.acasa > a {
+                .text-meniu {
+                    display: none;
+                }
+
+                i {
+                    display: inline-block;
+                }
+            }
+
+            &:hover {
+                // fara caderea umbrei, doar culoarea de fundal
+                > a, > div {
+                    text-shadow: none;
+                }
+
+                > ul {
+                    display: block;
+                    animation: afisare-submeniu $durata linear;
+                }
+            }
+        }
+
+        // submeniul se deschide sub optiune, nu peste pagina
+        ul {
+            display: none;
+            position: static;
+            transform: none;
+            transition: none;
+            transform-origin: center top;
+
+            li a {
+                text-align: center;
+                animation: departare-litere 0.8s linear both;
+
+                &::after {
+                    display: none;
+                }
+            }
+        }
+    }
+
+    // meniul apare cand e bifat checkbox-ul (click pe hamburger)
+    #ch-menu:checked + ul.meniu {
+        display: block;
+    }
+}
+
+// aparitia barelor: culoare, transformare geometrica si opacitate
+@keyframes aparitie-bara {
+    0% {
+        background-color: var(--cl-bara-start);
+        transform: scaleX(0) rotate(-45deg);
+        opacity: 0;
+    }
+
+    50% {
+        background-color: var(--cl-bara-mijloc);
+        transform: scaleX(1.2) rotate(10deg);
+        opacity: 0.6;
+    }
+
+    100% {
+        background-color: var(--cl-meniu-text);
+        transform: scaleX(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+@keyframes departare-litere {
+    0% {
+        letter-spacing: -0.5em;
+    }
+
+    100% {
+        letter-spacing: 0.15em;
+    }
+}
+
+@keyframes afisare-submeniu {
+    0% {
+        transform: scaleY(0);
+    }
+
+    100% {
+        transform: scaleY(1);
+    }
+}

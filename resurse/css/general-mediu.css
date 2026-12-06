@@ -1,0 +1,37 @@
+/* Ecran mediu (sub 1000px) */
+
+html{
+    font-size:16px;
+}
+
+body{
+    --spatiere-pagina:2rem;
+    --spatiu-grid:1rem;
+    --padding-zona:1rem;
+}
+
+/* gridul trece pe 2 coloane */
+#grid-pagina{
+    grid-template-columns:1fr 1fr;
+    grid-template-areas:"z-prezentare  z-prezentare"
+                        "z-tabel       z-tabel"
+                        "z-calendar    z-anunturi"
+                        "z-utilizatori z-statistici"
+                        "z-server      z-server"
+                        "z-diverse     z-diverse";
+}
+
+/* tabelul sta intr-un container cu scrollbar orizontal */
+.container-tabel{
+    overflow-x:auto;
+}
+.container-tabel table{
+    min-width:32rem;
+}
+
+figure img{
+    width:85%;
+}
+iframe, embed, .container-iframe{
+    width:90%;
+}

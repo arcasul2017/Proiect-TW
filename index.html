@@ -15,252 +15,317 @@
     <link rel="apple-touch-icon" sizes="180x180" href="resurse/ico/apple-touch-icon.png">
     <link rel="manifest" href="resurse/ico/site.webmanifest">
 
+    <!-- font extern (Google Fonts) si iconuri (Font Awesome) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Playfair+Display:wght@600&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- stilurile site-ului -->
+    <link rel="stylesheet" href="resurse/css/reset.css">
+    <link rel="stylesheet" href="resurse/css/general.css">
+    <link rel="stylesheet" href="resurse/css/general-mediu.css" media="screen and (max-width: 1000px)">
+    <link rel="stylesheet" href="resurse/css/general-mic.css" media="screen and (max-width: 700px)">
+    <link rel="stylesheet" href="resurse/css/nav.css" media="screen">
+    <link rel="stylesheet" href="resurse/css/printare.css" media="print">
+
     <title>VinRo - Vinuri românești premium din crame românești</title>
 </head>
 <body id="top">
     <header>
         <h1>VinRo</h1>
         <nav>
-            <ul>
-                <li>
-                    <a href="index.html">Acasă</a>
+            <!-- hamburger din 3 span-uri; checkbox-ul deschide meniul pe ecran mic -->
+            <label id="hamburger" for="ch-menu" title="Deschide meniul">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            <input id="ch-menu" type="checkbox">
+            <ul class="meniu">
+                <li class="acasa">
+                    <a href="index.html" title="Acasă"><i class="fa-solid fa-house"></i> <span class="text-meniu">Acasă</span></a>
                     <ul>
                         <li><a href="#despre">Despre noi</a></li>
-                        <li><a href="#colectii">Colecții</a></li>
+                        <li><a href="#top-vinuri">Top vinuri</a></li>
                         <li><a href="#evenimente">Evenimente</a></li>
+                        <li><a href="#colectii">Colecții</a></li>
                         <li><a href="#degustari">Degustări</a></li>
                         <li><a href="#magazin">Magazin</a></li>
                         <li><a href="#indicatori">Indicatori</a></li>
                         <li><a href="#harta">Locație</a></li>
                     </ul>
                 </li>
-                <li><a href="colectii.html">Colecții</a></li>
-                <li><a href="degustari.html">Degustări &amp; Evenimente</a></li>
-                <li><a href="magazin.html">Magazin</a></li>
-                <li><a href="contact.html">Despre &amp; Contact</a></li>
+                <li>
+                    <div title="Vinuri"><i class="fa-solid fa-wine-bottle"></i> <span class="text-meniu">Vinuri</span></div>
+                    <ul>
+                        <li><a href="colectii.html">Colecții</a></li>
+                        <li><a href="magazin.html">Magazin</a></li>
+                    </ul>
+                </li>
+                <li><a href="degustari.html" title="Degustări &amp; Evenimente"><i class="fa-solid fa-wine-glass"></i> <span class="text-meniu">Degustări &amp; Evenimente</span></a></li>
+                <li><a href="contact.html" title="Despre &amp; Contact"><i class="fa-solid fa-envelope"></i> <span class="text-meniu">Despre &amp; Contact</span></a></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <section id="despre">
-            <hgroup>
-                <h2>Despre VinRo</h2>
-                <p>Tradiție, <i lang="fr">terroir</i> și pasiune în fiecare pahar</p>
-            </hgroup>
-            <p>
-                La <b>VinRo</b> găsești doar <b>vinuri românești</b> alese cu grijă din <b>crame românești</b>
-                mici și mijlocii: <b>vinuri premium</b> din loturi mici, <b>vinuri roșii</b>, <b>vinuri albe</b>,
-                rosé și <b>vinuri spumante</b>. Fiecare sticlă provine dintr-o regiune
-                <abbr title="Denumire de Origine Controlată">DOC</abbr>, iar noi chiar <em>gustăm</em> fiecare vin
-                înainte să îl punem în magazin.
-            </p>
-            <p>
-                Somelierii spun adesea că <q>vinul bun se face în vie, nu în cramă</q>. De aceea organizăm
-                <b>degustări de vin</b> chiar la producători, unde poți vedea cum lucrează o cramă adevărată.
-            </p>
-            <blockquote>
-                <p>Vinul este poezie îmbuteliată.</p>
-            </blockquote>
-            <p>- Robert Louis Stevenson, în <cite>The Silverado Squatters</cite></p>
-            <p>Ascultă o scurtă prezentare a magazinului VinRo:</p>
-            <audio controls>
-                <source src="resurse/audio/prezentare_vinro.mp3" type="audio/mpeg">
-                <source src="resurse/audio/prezentare_vinro.ogg" type="audio/ogg">
-                Browserul tău nu poate reda fișiere audio.
-            </audio>
-
-            <section id="crama">
-                <h3>Crama noastră</h3>
+        <div id="grid-pagina">
+            <!-- zona 1: prezentare -->
+            <section id="despre">
+                <hgroup>
+                    <h2>Despre VinRo</h2>
+                    <p>Tradiție, <i lang="fr">terroir</i> și pasiune în fiecare pahar</p>
+                </hgroup>
                 <p>
-                    Lucrăm cu <b>crame românești</b> din regiuni viticole recunoscute. Vinurile noastre roșii se
-                    maturează în baric. <dfn>Baricul</dfn> este un butoi mic din lemn de stejar, de 225 de litri,
-                    care dă vinului arome de vanilie și condimente. Apasă pe paharul sau pe sticla din imaginea de mai jos:
+                    La <b>VinRo</b> găsești doar <b>vinuri românești</b> alese cu grijă din <b>crame românești</b>
+                    mici și mijlocii: <b>vinuri premium</b> din loturi mici, <b>vinuri roșii</b>, <b>vinuri albe</b>,
+                    rosé și <b>vinuri spumante</b>. Fiecare sticlă provine dintr-o regiune
+                    <abbr title="Denumire de Origine Controlată">DOC</abbr>, iar noi chiar <em>gustăm</em> fiecare vin
+                    înainte să îl punem în magazin.
                 </p>
-                <figure>
-                    <img src="resurse/img/pahar_sticla_vin.jpg" usemap="#harta-vin" width="640" height="427"
-                         alt="Un pahar cu vin roșu lângă o sticlă de vin"
-                         title="Paharul și sticla - apasă pe unul dintre ele">
-                    <map name="harta-vin">
-                        <area shape="circle" coords="186,200,125" href="#degustari"
-                              alt="Paharul de vin - vezi degustările" title="Degustări de vin">
-                        <area shape="poly" coords="440,0,615,0,640,190,640,427,410,427,410,300,425,190" href="#magazin"
-                              alt="Sticla de vin - mergi la magazin" title="Magazinul de vinuri">
-                    </map>
-                    <figcaption>Hartă de imagine: paharul duce la degustări, iar sticla la magazin.</figcaption>
-                </figure>
-                <dl>
-                    <dt>Regiuni partenere</dt>
-                    <dd>Dealu Mare (Prahova), Târnave (Transilvania), Cotnari (Moldova)</dd>
-                    <dt>Capacitate pe lot</dt>
-                    <dd>Între 300 și 1.500 de sticle</dd>
-                    <dt>Vizite</dt>
-                    <dd>Doar pe bază de rezervare</dd>
-                </dl>
+                <p>
+                    Somelierii spun adesea că <q>vinul bun se face în vie, nu în cramă</q>. De aceea organizăm
+                    <b>degustări de vin</b> chiar la producători, unde poți vedea cum lucrează o cramă adevărată.
+                </p>
+                <blockquote>
+                    <p>Vinul este poezie îmbuteliată.</p>
+                </blockquote>
+                <p>- Robert Louis Stevenson, în <cite>The Silverado Squatters</cite></p>
+                <p class="descriere-media">Ascultă o scurtă prezentare a magazinului VinRo:</p>
+                <audio controls>
+                    <source src="resurse/audio/prezentare_vinro.mp3" type="audio/mpeg">
+                    <source src="resurse/audio/prezentare_vinro.ogg" type="audio/ogg">
+                    Browserul tău nu poate reda fișiere audio.
+                </audio>
+
+                <section id="crama">
+                    <h3>Crama noastră</h3>
+                    <p>
+                        Lucrăm cu <b>crame românești</b> din regiuni viticole recunoscute. Vinurile noastre roșii se
+                        maturează în baric. <dfn>Baricul</dfn> este un butoi mic din lemn de stejar, de 225 de litri,
+                        care dă vinului arome de vanilie și condimente. Apasă pe paharul sau pe sticla din imaginea de mai jos:
+                    </p>
+                    <figure class="harta-imagine">
+                        <img src="resurse/img/pahar_sticla_vin.jpg" usemap="#harta-vin" width="640" height="427"
+                             alt="Un pahar cu vin roșu lângă o sticlă de vin"
+                             title="Paharul și sticla - apasă pe unul dintre ele">
+                        <map name="harta-vin">
+                            <area shape="circle" coords="186,200,125" href="#degustari"
+                                  alt="Paharul de vin - vezi degustările" title="Degustări de vin">
+                            <area shape="poly" coords="440,0,615,0,640,190,640,427,410,427,410,300,425,190" href="#magazin"
+                                  alt="Sticla de vin - mergi la magazin" title="Magazinul de vinuri">
+                        </map>
+                        <figcaption>Hartă de imagine: paharul duce la degustări, iar sticla la magazin.</figcaption>
+                    </figure>
+                    <dl>
+                        <dt>Regiuni partenere</dt>
+                        <dd>Dealu Mare (Prahova), Târnave (Transilvania), Cotnari (Moldova)</dd>
+                        <dt>Capacitate pe lot</dt>
+                        <dd>Între 300 și 1.500 de sticle</dd>
+                        <dt>Vizite</dt>
+                        <dd>Doar pe bază de rezervare</dd>
+                    </dl>
+                </section>
             </section>
-        </section>
 
-        <section id="colectii">
-            <h2>Colecții de vinuri premium</h2>
-            <figure>
-                <a href="resurse/img/butoaie_crama_1600.jpg">
-                    <picture>
-                        <source media="(max-width: 480px)" srcset="resurse/img/butoaie_crama_480.jpg">
-                        <source media="(max-width: 1024px)" srcset="resurse/img/butoaie_crama_1024.jpg">
-                        <img src="resurse/img/butoaie_crama_1600.jpg"
-                             alt="Butoaie din lemn de stejar aliniate într-o cramă"
-                             title="Butoaie de stejar în crama parteneră">
-                    </picture>
-                </a>
-                <figcaption>Butoaie de stejar în care se maturează vinurile roșii și o parte din vinurile albe din colecțiile noastre.</figcaption>
-            </figure>
-            <p>
-                Colecțiile cuprind <b>vinuri premium</b> din soiuri românești precum Fetească Neagră și Fetească
-                Regală, dar și soiuri internaționale precum Cabernet
-                <ruby>Sauvignon<rp>(</rp><rt>so-vi-nion</rt><rp>)</rp></ruby> sau
-                <ruby>Riesling<rp>(</rp><rt>riz-ling</rt><rp>)</rp></ruby>. Unele vinuri roșii tinere sunt obținute
-                prin <i>macerare carbonică</i>, ceea ce le face fructate și ușor de băut.
-            </p>
-            <table>
-                <caption>Cele mai vândute vinuri românești în 2026</caption>
-                <thead>
-                    <tr><th>Nr.</th><th>Vin</th><th>Soi</th><th>Preț (RON)</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>1</td><td>Cabernet Sauvignon Premium</td><td>Cabernet Sauvignon</td><td>75</td></tr>
-                    <tr><td>2</td><td>Fetească Neagră Select</td><td>Fetească Neagră</td><td>68</td></tr>
-                    <tr><td>3</td><td rowspan="2">Colecția Vintage (ediție limitată)</td><td>Merlot</td><td>120</td></tr>
-                    <tr><td>4</td><td>Syrah</td><td>110</td></tr>
-                    <tr><td>5</td><td colspan="2">Spumant Brut Premium (0,75 L)</td><td>89</td></tr>
-                </tbody>
-                <tfoot>
-                    <tr><td colspan="3">Preț mediu pe sticlă</td><td>92,40</td></tr>
-                </tfoot>
-            </table>
-            <details>
-                <summary>Ofertă specială - pachet de degustare</summary>
-                <p>Patru sticle de vinuri premium și o degustare de vin la cramă, la preț redus până la finalul lunii.</p>
-            </details>
-            <details>
-                <summary>Livrare gratuită peste 500 RON</summary>
-                <p>Comenzile de peste 500 RON se livrează gratuit oriunde în România.</p>
-            </details>
-            <details>
-                <summary>Cum păstrez vinurile spumante?</summary>
-                <p>Vinurile spumante se păstrează culcate, la întuneric, la 10-12 &deg;C, și se servesc la 6-8 &deg;C.</p>
-            </details>
-        </section>
+            <!-- zona 2: tabel -->
+            <section id="top-vinuri">
+                <h2>Top vinuri</h2>
+                <div class="container-tabel">
+                    <table>
+                        <caption>Cele mai vândute vinuri românești în 2026</caption>
+                        <thead>
+                            <tr><th>Nr.</th><th>Vin</th><th>Soi</th><th>Preț (RON)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>Cabernet Sauvignon Premium</td><td>Cabernet Sauvignon</td><td>75</td></tr>
+                            <tr><td>2</td><td>Fetească Neagră Select</td><td>Fetească Neagră</td><td>68</td></tr>
+                            <tr><td>3</td><td rowspan="2">Colecția Vintage (ediție limitată)</td><td>Merlot</td><td>120</td></tr>
+                            <tr><td>4</td><td>Syrah</td><td>110</td></tr>
+                            <tr><td>5</td><td colspan="2">Spumant Brut Premium (0,75 L)</td><td>89</td></tr>
+                        </tbody>
+                        <tfoot>
+                            <tr><td colspan="3">Preț mediu pe sticlă</td><td>92,40</td></tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </section>
 
-        <section id="evenimente">
-            <h2>Evenimente viitoare</h2>
-            <ol>
-                <li><time datetime="2027-01-23T18:00">23 ianuarie 2027, ora 18:00</time> - <b>Degustare: Colecția de iarnă</b> - vinuri roșii românești servite cu brânzeturi locale.</li>
-                <li><time datetime="2027-02-06T12:00">6 februarie 2027, ora 12:00</time> - <b>Brunch cu vinuri spumante</b> - cinci spumante românești și preparate de sezon.</li>
-                <li><time datetime="2027-02-20T14:00">20 februarie 2027, ora 14:00</time> - <b>Masterclass: vinuri albe</b> - tehnici de degustare de vin, ghidate de un somelier.</li>
-            </ol>
-            <p>
-                Prețul unui loc la degustarea din ianuarie este acum <s>150 RON</s> <ins>120 RON</ins>.
-                <strong>Atenție: locurile sunt limitate la 30 de persoane, iar rezervarea este obligatorie!</strong>
-            </p>
-        </section>
+            <!-- zona 3: calendarul de evenimente -->
+            <section id="evenimente">
+                <h2><i class="fa-regular fa-calendar-days"></i> Evenimente viitoare</h2>
+                <ol>
+                    <li><time datetime="2027-01-23T18:00">23 ianuarie 2027, ora 18:00</time> - <b>Degustare: Colecția de iarnă</b> - vinuri roșii românești servite cu brânzeturi locale.</li>
+                    <li><time datetime="2027-02-06T12:00">6 februarie 2027, ora 12:00</time> - <b>Brunch cu vinuri spumante</b> - cinci spumante românești și preparate de sezon.</li>
+                    <li><time datetime="2027-02-20T14:00">20 februarie 2027, ora 14:00</time> - <b>Masterclass: vinuri albe</b> - tehnici de degustare de vin, ghidate de un somelier.</li>
+                </ol>
+                <p>
+                    Prețul unui loc la degustarea din ianuarie este acum <s>150 RON</s> <ins>120 RON</ins>.
+                    <i class="fa-solid fa-bell fa-shake"></i>
+                    <strong>Atenție: locurile sunt limitate la 30 de persoane, iar rezervarea este obligatorie!</strong>
+                </p>
+            </section>
 
-        <section id="degustari">
-            <h2>Vin și gust - degustări de vin în imagini</h2>
-            <div>
-                <a href="https://www.youtube.com/embed/Enj7UlLj5f4" target="player-video">Spumant rosé și tort cu căpșuni</a> |
-                <a href="https://www.youtube.com/embed/L9xmUEoXHag" target="player-video">Muscat Ottonel, Fetească Regală și risotto</a> |
-                <a href="https://www.youtube.com/embed/SKc_BgNozUo" target="player-video">Prezentarea seriei</a>
+            <!-- zonele 4-7: deocamdata doar text de umplutura -->
+            <section id="anunturi">
+                <h2>Anunțuri</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed dictum ac eros vel porta. Curabitur eu urna quis lectus accumsan vestibulum.</p>
+            </section>
+
+            <section id="utilizatori-online">
+                <h2>Utilizatori online</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin sed tempus metus. Nam id orci vehicula, mollis ante eu, eleifend sem.</p>
+            </section>
+
+            <section id="statistici">
+                <h2>Date utilizator și statistici</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae.</p>
+            </section>
+
+            <section id="date-site">
+                <h2>Date despre site și server</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.</p>
+            </section>
+
+            <!-- zona 8: restul continutului din etapa 1 -->
+            <div id="diverse">
+                <section id="colectii">
+                    <h2>Colecții de vinuri premium</h2>
+                    <figure>
+                        <a href="resurse/img/butoaie_crama_1600.jpg">
+                            <picture>
+                                <source media="(max-width: 480px)" srcset="resurse/img/butoaie_crama_480.jpg">
+                                <source media="(max-width: 1024px)" srcset="resurse/img/butoaie_crama_1024.jpg">
+                                <img src="resurse/img/butoaie_crama_1600.jpg"
+                                     alt="Butoaie din lemn de stejar aliniate într-o cramă"
+                                     title="Butoaie de stejar în crama parteneră">
+                            </picture>
+                        </a>
+                        <figcaption>Butoaie de stejar în care se maturează vinurile roșii și o parte din vinurile albe din colecțiile noastre.</figcaption>
+                    </figure>
+                    <p>
+                        Colecțiile cuprind <b>vinuri premium</b> din soiuri românești precum Fetească Neagră și Fetească
+                        Regală, dar și soiuri internaționale precum Cabernet
+                        <ruby>Sauvignon<rp>(</rp><rt>so-vi-nion</rt><rp>)</rp></ruby> sau
+                        <ruby>Riesling<rp>(</rp><rt>riz-ling</rt><rp>)</rp></ruby>. Unele vinuri roșii tinere sunt obținute
+                        prin <i>macerare carbonică</i>, ceea ce le face fructate și ușor de băut.
+                    </p>
+                    <details>
+                        <summary>Ofertă specială - pachet de degustare</summary>
+                        <p>Patru sticle de vinuri premium și o degustare de vin la cramă, la preț redus până la finalul lunii.</p>
+                    </details>
+                    <details>
+                        <summary>Livrare gratuită peste 500 RON</summary>
+                        <p>Comenzile de peste 500 RON se livrează gratuit oriunde în România.</p>
+                    </details>
+                    <details>
+                        <summary>Cum păstrez vinurile spumante?</summary>
+                        <p>Vinurile spumante se păstrează culcate, la întuneric, la 10-12 &deg;C, și se servesc la 6-8 &deg;C.</p>
+                    </details>
+                </section>
+
+                <section id="degustari">
+                    <h2>Vin și gust - degustări de vin în imagini</h2>
+                    <div class="container-iframe">
+                        <div class="taburi-iframe">
+                            <a href="https://www.youtube.com/embed/Enj7UlLj5f4" target="player-video">Spumant rosé și tort cu căpșuni</a>
+                            <a href="https://www.youtube.com/embed/L9xmUEoXHag" target="player-video">Muscat Ottonel, Fetească Regală și risotto</a>
+                            <a href="https://www.youtube.com/embed/SKc_BgNozUo" target="player-video">Prezentarea seriei</a>
+                        </div>
+                        <iframe name="player-video" width="560" height="315"
+                                src="https://www.youtube.com/embed/SKc_BgNozUo"
+                                title="Video despre vinuri românești și preparatele potrivite"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen></iframe>
+                    </div>
+
+                    <section id="playlist">
+                        <h3>Toată seria, redată automat</h3>
+                        <p>Episoadele seriei rulează automat unul după altul și se reiau de la început după ultimul.</p>
+                        <iframe width="560" height="315"
+                                src="https://www.youtube.com/embed/videoseries?list=PLxm0_RfAvCIHDbuJPu2fW84WMHryvdU9L&amp;autoplay=1&amp;mute=1&amp;loop=1&amp;controls=1"
+                                title="Playlist cu degustări de vin și preparate"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen></iframe>
+                    </section>
+                </section>
+
+                <section id="magazin">
+                    <h2>Magazin de vinuri românești</h2>
+                    <p>
+                        În magazin găsești <b>vinuri românești</b>, <b>vinuri premium</b> și selecții din <b>crame românești</b>.
+                        <strong>Edițiile limitate au stoc redus și nu se mai reaprovizionează.</strong>
+                    </p>
+                    <p>
+                        În fișele de produs explicăm termeni precum <i lang="fr">tirage</i> și <i lang="fr">dégorgement</i>,
+                        etapele prin care trec vinurile spumante obținute prin metoda tradițională.
+                    </p>
+                    <p class="descriere-media">
+                        <a href="resurse/img/sticla_vin_mare.jpg">
+                            <img id="img-sticla" src="resurse/img/sticla_vin_mediu.jpg" width="252" height="400"
+                                 alt="Sticlă de vin roșu, un pahar de vin și struguri pe o masă de lemn"
+                                 title="Apasă pentru imaginea mare">
+                        </a>
+                    </p>
+                    <p><a href="resurse/docs/brosura_vinuri.pdf" download="VinRo_brosura_vinuri_romanesti.pdf">Descarcă broșura VinRo (PDF)</a></p>
+                    <p class="descriere-media">Răsfoiește broșura direct în pagină:</p>
+                    <embed src="resurse/docs/brosura_vinuri.pdf" type="application/pdf" width="600" height="400">
+                    <p>Compară prețurile și cu alt magazin de vinuri românești: <a href="https://www.vinexpert.ro/" target="_blank">www.vinexpert.ro</a></p>
+                    <p>
+                        Afli mai multe despre regiunile viticole din România pe Wikipedia:
+                        <a href="https://en.wikipedia.org/wiki/Romanian_wine#Wine-producing_regions">https://<wbr>en.wikipedia.org/<wbr>wiki/<wbr>Romanian_wine<wbr>#Wine-producing_regions</a>
+                    </p>
+                </section>
+
+                <section id="indicatori">
+                    <h2>Indicatori VinRo</h2>
+                    <p>Locuri confirmate la masterclass-ul din februarie (din 100 disponibile):</p>
+                    <meter min="0" max="100" low="30" high="80" optimum="90" value="18">18 din 100</meter>
+                    <p>Nota medie primită de la clienți pentru vinurile roșii (din 100):</p>
+                    <meter min="0" max="100" low="30" high="80" optimum="95" value="92">92 din 100</meter>
+                    <p>Concentrația alcoolică a unui vin (<abbr title="Alcohol by volume">ABV</abbr>) se calculează astfel:</p>
+                    <math display="block">
+                        <mrow>
+                            <mtext>ABV</mtext>
+                            <mo>=</mo>
+                            <mfrac>
+                                <msub><mi>V</mi><mtext>alcool</mtext></msub>
+                                <msub><mi>V</mi><mtext>vin</mtext></msub>
+                            </mfrac>
+                            <mo>&times;</mo>
+                            <mn>100</mn>
+                            <mo>%</mo>
+                        </mrow>
+                    </math>
+                    <p>De exemplu, o sticlă de 750 ml care conține 101,25 ml de alcool pur are 13,5% alcool:</p>
+                    <math display="block">
+                        <mrow>
+                            <mfrac><mn>101,25</mn><mn>750</mn></mfrac>
+                            <mo>&times;</mo>
+                            <mn>100</mn>
+                            <mo>%</mo>
+                            <mo>=</mo>
+                            <mn>13,5</mn>
+                            <mo>%</mo>
+                        </mrow>
+                    </math>
+                </section>
+
+                <section id="harta">
+                    <h2>Unde ne găsești</h2>
+                    <p>Showroom-ul VinRo, unde au loc și degustările de vin, este marcat pe hartă:</p>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2848.8841143983886!2d26.097011775059848!3d44.43553930148349!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b1ff472f47f047%3A0x493984726f0235f9!2sFacultatea%20de%20Matematic%C4%83%20%C8%99i%20Informatic%C4%83!5e0!3m2!1sro!2sro!4v1760825174157!5m2!1sro!2sro"
+                            width="600" height="450"
+                            title="Locația showroom-ului VinRo pe Google Maps"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen></iframe>
+                </section>
             </div>
-            <iframe name="player-video" width="560" height="315"
-                    src="https://www.youtube.com/embed/SKc_BgNozUo"
-                    title="Video despre vinuri românești și preparatele potrivite"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen></iframe>
-
-            <section id="playlist">
-                <h3>Toată seria, redată automat</h3>
-                <p>Episoadele seriei rulează automat unul după altul și se reiau de la început după ultimul.</p>
-                <iframe width="560" height="315"
-                        src="https://www.youtube.com/embed/videoseries?list=PLxm0_RfAvCIHDbuJPu2fW84WMHryvdU9L&amp;autoplay=1&amp;mute=1&amp;loop=1&amp;controls=1"
-                        title="Playlist cu degustări de vin și preparate"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        referrerpolicy="strict-origin-when-cross-origin"
-                        allowfullscreen></iframe>
-            </section>
-        </section>
-
-        <section id="magazin">
-            <h2>Magazin de vinuri românești</h2>
-            <p>
-                În magazin găsești <b>vinuri românești</b>, <b>vinuri premium</b> și selecții din <b>crame românești</b>.
-                <strong>Edițiile limitate au stoc redus și nu se mai reaprovizionează.</strong>
-            </p>
-            <p>
-                În fișele de produs explicăm termeni precum <i lang="fr">tirage</i> și <i lang="fr">dégorgement</i>,
-                etapele prin care trec vinurile spumante obținute prin metoda tradițională.
-            </p>
-            <p>
-                <a href="resurse/img/sticla_vin_mare.jpg">
-                    <img src="resurse/img/sticla_vin_mediu.jpg" width="252" height="400"
-                         alt="Sticlă de vin roșu, un pahar de vin și struguri pe o masă de lemn"
-                         title="Apasă pentru imaginea mare">
-                </a>
-            </p>
-            <p><a href="resurse/docs/brosura_vinuri.pdf" download="VinRo_brosura_vinuri_romanesti.pdf">Descarcă broșura VinRo (PDF)</a></p>
-            <p>Răsfoiește broșura direct în pagină:</p>
-            <embed src="resurse/docs/brosura_vinuri.pdf" type="application/pdf" width="600" height="400">
-            <p>Compară prețurile și cu alt magazin de vinuri românești: <a href="https://www.vinexpert.ro/" target="_blank">www.vinexpert.ro</a></p>
-            <p>
-                Afli mai multe despre regiunile viticole din România pe Wikipedia:
-                <a href="https://en.wikipedia.org/wiki/Romanian_wine#Wine-producing_regions">https://<wbr>en.wikipedia.org/<wbr>wiki/<wbr>Romanian_wine<wbr>#Wine-producing_regions</a>
-            </p>
-        </section>
-
-        <section id="indicatori">
-            <h2>Indicatori VinRo</h2>
-            <p>Locuri confirmate la masterclass-ul din februarie (din 100 disponibile):</p>
-            <meter min="0" max="100" low="30" high="80" optimum="90" value="18">18 din 100</meter>
-            <p>Nota medie primită de la clienți pentru vinurile roșii (din 100):</p>
-            <meter min="0" max="100" low="30" high="80" optimum="95" value="92">92 din 100</meter>
-            <p>Concentrația alcoolică a unui vin (<abbr title="Alcohol by volume">ABV</abbr>) se calculează astfel:</p>
-            <math display="block">
-                <mrow>
-                    <mtext>ABV</mtext>
-                    <mo>=</mo>
-                    <mfrac>
-                        <msub><mi>V</mi><mtext>alcool</mtext></msub>
-                        <msub><mi>V</mi><mtext>vin</mtext></msub>
-                    </mfrac>
-                    <mo>&times;</mo>
-                    <mn>100</mn>
-                    <mo>%</mo>
-                </mrow>
-            </math>
-            <p>De exemplu, o sticlă de 750 ml care conține 101,25 ml de alcool pur are 13,5% alcool:</p>
-            <math display="block">
-                <mrow>
-                    <mfrac><mn>101,25</mn><mn>750</mn></mfrac>
-                    <mo>&times;</mo>
-                    <mn>100</mn>
-                    <mo>%</mo>
-                    <mo>=</mo>
-                    <mn>13,5</mn>
-                    <mo>%</mo>
-                </mrow>
-            </math>
-        </section>
-
-        <section id="harta">
-            <h2>Unde ne găsești</h2>
-            <p>Showroom-ul VinRo, unde au loc și degustările de vin, este marcat pe hartă:</p>
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2848.8841143983886!2d26.097011775059848!3d44.43553930148349!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b1ff472f47f047%3A0x493984726f0235f9!2sFacultatea%20de%20Matematic%C4%83%20%C8%99i%20Informatic%C4%83!5e0!3m2!1sro!2sro!4v1760825174157!5m2!1sro!2sro"
-                    width="600" height="450"
-                    title="Locația showroom-ului VinRo pe Google Maps"
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"
-                    allowfullscreen></iframe>
-        </section>
+        </div>
     </main>
 
     <footer>
@@ -274,7 +339,15 @@
             <p>E-mail: <a href="mailto:contact@vinro.ro">contact@vinro.ro</a></p>
             <p>Chat: <a href="https://wa.me/40712345678?text=Bun%C4%83%20ziua%2C%20a%C8%99%20dori%20informa%C8%9Bii%20despre%20vinuri" target="_blank">scrie-ne pe WhatsApp</a></p>
         </address>
-        <p><a href="#top">Înapoi la începutul paginii</a></p>
+        <p id="banner">Acesta este un proiect școlar!</p>
+        <!-- linkul catre inceputul paginii: cerc + sageata + tooltip -->
+        <p>
+            <a id="link-top" href="#top">
+                <span id="cerc-top"></span>
+                <span id="sageata-top">&#8593;</span>
+                <span id="tooltip-top">Înapoi la începutul paginii</span>
+            </a>
+        </p>
         <p><small>Copyright &copy; <time datetime="2026-12-02">2 decembrie 2026</time> VinRo. Toate drepturile rezervate.</small></p>
     </footer>
 </body>
