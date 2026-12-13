@@ -1,0 +1,21 @@
+        <!-- galeria statica: imaginile vin de la server (doar cele pentru ora curenta) -->
+        <section id="galerie-statica">
+            <h2>Galerie VinRo</h2>
+            <div id="grid-galerie">
+                <% for (let imag of locals.imagini) { %>
+                    <figure>
+                        <picture>
+                            <source srcset="<%= imag.fisier_mic %>" media="(max-width: 700px)">
+                            <source srcset="<%= imag.fisier_mediu %>" media="(max-width: 1000px)">
+                            <img src="<%= imag.fisier %>" alt="<%= imag.alternativ %>" title="<%= imag.descriere_imag %>" width="480" height="320">
+                        </picture>
+                        <figcaption>
+                            <%= imag.nume_imag %>
+                            <% if (imag.atribuire) { %>
+                                <small class="atribuire">Foto: <a href="<%= imag.atribuire.sursa %>"><%= imag.atribuire.autor %></a>, <%= imag.atribuire.licenta %></small>
+                            <% } %>
+                        </figcaption>
+                    </figure>
+                <% } %>
+            </div>
+        </section>

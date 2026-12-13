@@ -1,0 +1,97 @@
+/* Efecte CSS (etapa 5) */
+
+/* ---------- hr stilizat: sagetele spre dreapta ---------- */
+/* doua gradiente identice (45 si -45 de grade), fiecare cat jumatate din hr;
+   al doilea e pozitionat in jumatatea de jos, iar ambele se repeta doar pe orizontala */
+hr.hr-sagetele{
+    --inaltime-hr:1.2rem;
+    height:var(--inaltime-hr);
+    border:none;
+    opacity:1;          /* bootstrap pune opacitate pe hr */
+    margin:calc(var(--rs-spatiu) * 1.5) 0;
+    background-image:linear-gradient(45deg, transparent 33%, var(--cl-baza) 33%, var(--cl-baza) 66%, transparent 66%),
+                     linear-gradient(-45deg, transparent 33%, var(--cl-baza) 33%, var(--cl-baza) 66%, transparent 66%);
+    background-size:calc(var(--inaltime-hr) / 2) 50%;
+    background-position:0 0, 0 100%;
+    background-repeat:repeat-x;
+}
+
+/* ---------- duotone ---------- */
+.duotone{
+    /* c1, c2 = culorile initiale; c3, c4 = culorile de la hover */
+    --c1:var(--cl-inchisa);
+    --c2:var(--cl-corai);
+    --c3:var(--cl-baza);
+    --c4:var(--cl-pal);
+    position:relative;
+    width:60%;
+    min-width:250px;
+    max-width:600px;
+    aspect-ratio:3 / 2;
+    margin-bottom:var(--rs-spatiu);
+    border-radius:var(--raza-colt);
+    background-image:url("/resurse/img/butoaie_crama_1024.jpg");
+    background-size:cover;
+    background-position:center;
+    /* imaginea se amesteca cu fundalul alb -> ramane doar luminozitatea (alb-negru) */
+    background-color:white;
+    background-blend-mode:luminosity;
+    /* amestecul pseudoelementelor se face doar cu acest div */
+    isolation:isolate;
+}
+.duotone::before, .duotone::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    border-radius:inherit;
+    transition:background-color 1.5s linear;
+}
+/* lighten: partile mai inchise decat c1 devin c1 */
+.duotone::before{
+    background-color:var(--c1);
+    mix-blend-mode:lighten;
+}
+/* darken: partile mai deschise decat c2 devin c2 */
+.duotone::after{
+    background-color:var(--c2);
+    mix-blend-mode:darken;
+}
+.duotone:hover::before{
+    background-color:var(--c3);
+}
+.duotone:hover::after{
+    background-color:var(--c4);
+}
+
+/* ---------- reflexia textului (prin dublarea elementului) ---------- */
+.container-reflexie{
+    position:relative;
+    display:inline-block;
+    margin-bottom:3rem;
+}
+.text-reflectat, .text-reflexie{
+    font-family:"Playfair Display", Georgia, serif;
+    font-size:2.8rem;
+    line-height:1.2;
+    margin:0;
+}
+.text-reflexie{
+    position:absolute;
+    top:0;
+    left:0;
+    color:var(--cl-baza);
+    /* se intoarce in jurul marginii de jos, apoi e inclinata si turtita */
+    transform-origin:0 100%;
+    transform:rotateX(180deg) skewX(-45deg) scaleY(0.5);
+    opacity:0.5;
+    filter:blur(2px);
+    transition:transform 1s linear;
+    pointer-events:none;
+}
+/* la hover reflexia se alungeste */
+.container-reflexie:hover .text-reflexie{
+    transform:rotateX(180deg) skewX(-45deg) scaleY(1);
+}

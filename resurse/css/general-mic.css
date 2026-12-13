@@ -36,3 +36,8 @@ figure img, iframe, embed, audio, .container-iframe{
 .fa-shake{
     animation:none;
 }
+
+/* pe ecran mic imaginea erorii sta deasupra textului */
+#eroare{
+    flex-direction:column;
+}

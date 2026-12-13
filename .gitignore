@@ -1,2 +1,6 @@
-# ignora toate fisierele .zip
 *.zip
+node_modules/
+temp/
+logs/
+backup/
+fisiere_uploadate/

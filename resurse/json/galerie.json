@@ -1,0 +1,289 @@
+{
+    "cale_galerie": "resurse/img/galerie",
+    "imagini": [
+        {
+            "cale_relativa": "vie_transilvania.jpg",
+            "nume_imag": "Vie în Transilvania",
+            "alternativ": "Vie pe spaliere înalte lângă un drum",
+            "descriere_imag": "Vița de vie crescută pe spaliere înalte, lângă drum, în Transilvania.",
+            "intervale_ore": [[0,4], [11,14]],
+            "atribuire": {
+                "autor": "Horia Varlan",
+                "licenta": "CC BY 2.0",
+                "sursa": "https://commons.wikimedia.org/wiki/File:Vignes_en_hautains_Transylvanie.jpg"
+            }
+        },
+        {
+            "cale_relativa": "podgoria_pietroasele.jpg",
+            "nume_imag": "Podgoria Pietroasele",
+            "alternativ": "Vii întinse până la orizont",
+            "descriere_imag": "Vii întinse până la orizont în podgoria Pietroasele, județul Buzău.",
+            "intervale_ore": [[5,9], [18,21]],
+            "atribuire": {
+                "autor": "Andrei Stroe",
+                "licenta": "CC BY-SA 3.0",
+                "sursa": "https://commons.wikimedia.org/wiki/File:RO_BZ_Pietroasele_vineyard.jpg"
+            }
+        },
+        {
+            "cale_relativa": "viile_tohani.jpg",
+            "nume_imag": "Viile de la Tohani",
+            "alternativ": "Rânduri lungi de viță de vie verde",
+            "descriere_imag": "Rânduri lungi de viță de vie în Dealu Mare, la Tohani.",
+            "intervale_ore": [[10,14], [1,4]],
+            "atribuire": {
+                "autor": "Andrei Dobre",
+                "licenta": "CC BY-SA 4.0",
+                "sursa": "https://commons.wikimedia.org/wiki/File:Panorama_Tohani.jpg"
+            }
+        },
+        {
+            "cale_relativa": "vie_recas.jpg",
+            "nume_imag": "Vie la Recaș",
+            "descriere_imag": "Vie primăvara, înainte de înfrunzire, în zona Recaș.",
+            "intervale_ore": [[15,19], [8,11]]
+        },
+        {
+            "cale_relativa": "vie_pancota.jpg",
+            "nume_imag": "Vie la Pâncota",
+            "alternativ": "Butuci tăiați într-o vie arată",
+            "descriere_imag": "Butuci tăiați și pământ arat într-o vie din județul Arad.",
+            "intervale_ore": [[20,23], [15,18]]
+        },
+        {
+            "cale_relativa": "vie_veche.jpg",
+            "nume_imag": "Vie veche",
+            "alternativ": "Viță de vie bătrână cu frunze tinere",
+            "descriere_imag": "Viță de vie bătrână, cu frunze tinere, pe un deal.",
+            "intervale_ore": [[1,5], [22,23]]
+        },
+        {
+            "cale_relativa": "viile_jidvei.jpg",
+            "nume_imag": "Viile de la Jidvei",
+            "alternativ": "Vii lângă un drum, sub un cer cu nori",
+            "descriere_imag": "Vii la marginea drumului, lângă crama Jidvei, în Târnave.",
+            "intervale_ore": [[6,10], [5,8]],
+            "atribuire": {
+                "autor": "Țetcu Mircea Rareș",
+                "licenta": "CC BY-SA 4.0",
+                "sursa": "https://commons.wikimedia.org/wiki/File:RO_AB_Crama_Jidvei_(1).jpg"
+            }
+        },
+        {
+            "cale_relativa": "teasc_vechi.jpg",
+            "nume_imag": "Teasc vechi",
+            "alternativ": "Teasc tradițional din lemn",
+            "descriere_imag": "Un teasc tradițional din lemn, folosit odinioară la stoarcerea strugurilor, la Ștefănești.",
+            "intervale_ore": [[11,15], [12,15]],
+            "atribuire": {
+                "autor": "Nenea hartia",
+                "licenta": "CC BY-SA 4.0",
+                "sursa": "https://commons.wikimedia.org/wiki/File:Gospodărie_viticolă_zona_Muscel-Podgoria_Ștefănești.04.jpg"
+            }
+        },
+        {
+            "cale_relativa": "apus_peste_vie.jpg",
+            "nume_imag": "Apus peste vie",
+            "alternativ": "Rânduri de viță de vie la apus",
+            "descriere_imag": "Lumina apusului peste rândurile de viță de vie.",
+            "intervale_ore": [[16,20], [19,22]],
+            "atribuire": {
+                "autor": "NicoletaStoian",
+                "licenta": "CC BY-SA 4.0",
+                "sursa": "https://commons.wikimedia.org/wiki/File:Viță_de_vie.jpg"
+            }
+        },
+        {
+            "cale_relativa": "pahar_vin_rosu.jpg",
+            "nume_imag": "Pahar cu vin roșu",
+            "alternativ": "Pahar cu vin roșu pe fundal alb",
+            "descriere_imag": "Un pahar cu vin roșu, gata de degustare.",
+            "intervale_ore": [[21,23], [2,5]],
+            "atribuire": {
+                "autor": "Davide Restivo",
+                "licenta": "CC BY-SA 2.0",
+                "sursa": "https://commons.wikimedia.org/wiki/File:A_glass_of_red_wine.jpg"
+            }
+        },
+        {
+            "cale_relativa": "vin_turnat.jpg",
+            "nume_imag": "Vin turnat în pahar",
+            "descriere_imag": "Vinul roșu este turnat încet în pahar, ca să respire.",
+            "intervale_ore": [[2,6], [9,12]],
+            "atribuire": {
+                "autor": "Fabio Ingrosso",
+                "licenta": "CC BY 2.0",
+                "sursa": "https://commons.wikimedia.org/wiki/File:Wine_being_poured_into_a_glass.jpg"
+            }
+        },
+        {
+            "cale_relativa": "vin_rosu_bar.jpg",
+            "nume_imag": "Vin roșu la bar",
+            "alternativ": "Pahar cu vin roșu în lumină albastră",
+            "descriere_imag": "Un pahar cu vin roșu în lumina caldă a unui bar.",
+            "intervale_ore": [[7,11], [16,19]]
+        },
+        {
+            "cale_relativa": "sticla_si_pahar.jpg",
+            "nume_imag": "Sticlă și pahar",
+            "alternativ": "Sticlă de vin roșu și un pahar plin",
+            "descriere_imag": "O sticlă de vin roșu și un pahar plin, pe o masă întunecată.",
+            "intervale_ore": [[12,16], [23,23]]
+        },
+        {
+            "cale_relativa": "pivnita_cojusna.jpg",
+            "nume_imag": "Colecție de vinuri vechi",
+            "alternativ": "Sticle prăfuite într-o pivniță",
+            "descriere_imag": "Sticle prăfuite păstrate în pivnițele cramei Cojușna.",
+            "intervale_ore": [[17,21], [6,9]],
+            "atribuire": {
+                "autor": "Guttorm Flatabø",
+                "licenta": "CC BY 2.0",
+                "sursa": "https://commons.wikimedia.org/wiki/File:Vintage_wine_in_the_cellars_of_Cojuşna_winery.jpg"
+            }
+        },
+        {
+            "cale_relativa": "pivnita_milestii.jpg",
+            "nume_imag": "Pivnițele Mileștii Mici",
+            "alternativ": "Galerie subterană cu rafturi de sticle",
+            "descriere_imag": "Galerii subterane cu rafturi pline de sticle, la Mileștii Mici.",
+            "intervale_ore": [[22,23], [13,16]],
+            "atribuire": {
+                "autor": "Furkan Akkurt",
+                "licenta": "CC BY-SA 4.0",
+                "sursa": "https://commons.wikimedia.org/wiki/File:Milestii_Mici_wine_cellar_corridor_bottle_storage_2024.jpg"
+            }
+        },
+        {
+            "cale_relativa": "struguri_negri.jpg",
+            "nume_imag": "Struguri negri pe butuc",
+            "alternativ": "Ciorchini de struguri negri printre frunze",
+            "descriere_imag": "Ciorchini de struguri negri, copți, printre frunzele de toamnă.",
+            "intervale_ore": [[3,7], [20,23]],
+            "atribuire": {
+                "autor": "Axel",
+                "licenta": "CC BY 2.0",
+                "sursa": "https://commons.wikimedia.org/wiki/File:Domina_grapes_on_the_vine.jpg"
+            }
+        },
+        {
+            "cale_relativa": "struguri_dupa_cules.jpg",
+            "nume_imag": "Struguri rămași după cules",
+            "alternativ": "Ciorchini rămași pe vița fără frunze",
+            "descriere_imag": "Ciorchini rămași pe viță după ce au căzut frunzele.",
+            "intervale_ore": [[8,12], [3,6]],
+            "atribuire": {
+                "autor": "Augustin Rouchon",
+                "licenta": "CC BY 2.0",
+                "sursa": "https://commons.wikimedia.org/wiki/File:Grape_clusters_still_on_the_vine_after_leaf_fall_in_Austria.jpg"
+            }
+        },
+        {
+            "cale_relativa": "butoaie_stejar.jpg",
+            "nume_imag": "Butoaie de stejar",
+            "alternativ": "Butoaie de stejar așezate pe rânduri",
+            "descriere_imag": "Butoaie de stejar în care vinul se maturează luni de zile.",
+            "intervale_ore": [[13,17], [10,13]],
+            "atribuire": {
+                "autor": "Sanjay Acharya",
+                "licenta": "CC BY-SA 3.0",
+                "sursa": "https://commons.wikimedia.org/wiki/File:Wine_Barrels.jpg"
+            }
+        },
+        {
+            "cale_relativa": "galerie_butoaie.jpg",
+            "nume_imag": "Galerie cu butoaie",
+            "alternativ": "Galerie lungă cu butoaie de o parte și de alta",
+            "descriere_imag": "O galerie lungă de pivniță, cu butoaie de o parte și de alta.",
+            "intervale_ore": [[18,22], [17,20]],
+            "atribuire": {
+                "autor": "AntoineOne",
+                "licenta": "CC BY-SA 4.0",
+                "sursa": "https://commons.wikimedia.org/wiki/File:Wine_barrels_Bodegas_Casajus_Ribera_del_Duero.jpg"
+            }
+        },
+        {
+            "cale_relativa": "butoaie_luminate.jpg",
+            "nume_imag": "Butoaie luminate",
+            "alternativ": "Fundurile luminate ale unor butoaie",
+            "descriere_imag": "Fundurile butoaielor, luminate cald, într-o cramă.",
+            "intervale_ore": [[23,23], [0,3]]
+        },
+        {
+            "cale_relativa": "pahar_vin_alb.jpg",
+            "nume_imag": "Pahar cu vin alb",
+            "alternativ": "Pahar cu vin alb pe o masă",
+            "descriere_imag": "Un pahar cu vin alb rece, servit la masă.",
+            "intervale_ore": [[4,8], [7,10]]
+        },
+        {
+            "cale_relativa": "vin_alb_degustare.jpg",
+            "nume_imag": "Vin alb la degustare",
+            "alternativ": "Pahare cu vin alb pe o tavă",
+            "descriere_imag": "Pahare cu vin alb servite pe tavă, la o degustare.",
+            "intervale_ore": [[9,13], [14,17]]
+        },
+        {
+            "cale_relativa": "vie_la_apus.jpg",
+            "nume_imag": "Vie la apus",
+            "alternativ": "Vie pe deal lângă o casă, la apus",
+            "descriere_imag": "O vie pe deal, lângă o căsuță, la apusul soarelui.",
+            "intervale_ore": [[14,18], [21,23]]
+        },
+        {
+            "cale_relativa": "masa_degustare.jpg",
+            "nume_imag": "Masă de degustare",
+            "alternativ": "Pahare și fișe pe o masă de degustare",
+            "descriere_imag": "Pahare, frapieră și fișe de degustare pregătite pe masă.",
+            "intervale_ore": [[19,23], [4,7]],
+            "atribuire": {
+                "autor": "Randy OHC",
+                "licenta": "CC BY 2.0",
+                "sursa": "https://commons.wikimedia.org/wiki/File:Wine_Tasting_set_up.jpg"
+            }
+        },
+        {
+            "cale_relativa": "spumant_rose.jpg",
+            "nume_imag": "Spumant rosé",
+            "alternativ": "Cupă cu spumant rosé",
+            "descriere_imag": "O cupă cu spumant rosé, cu bule fine.",
+            "intervale_ore": [[0,4], [11,14]],
+            "atribuire": {
+                "autor": "Missvain",
+                "licenta": "CC BY 4.0",
+                "sursa": "https://commons.wikimedia.org/wiki/File:Glass_of_rosé_sparkling_wine_-_Sarah_Stierch.jpg"
+            }
+        },
+        {
+            "cale_relativa": "vin_rose.jpg",
+            "nume_imag": "Vin rosé",
+            "alternativ": "Sticlă de vin rosé între pahare",
+            "descriere_imag": "O sticlă de vin rosé între pahare de degustare.",
+            "intervale_ore": [[5,9], [18,21]]
+        },
+        {
+            "cale_relativa": "spumant_turnat.jpg",
+            "nume_imag": "Spumant turnat",
+            "alternativ": "Ospătar care toarnă spumant în pahar",
+            "descriere_imag": "Un ospătar toarnă spumant într-un pahar înalt.",
+            "intervale_ore": [[10,14], [1,4]],
+            "atribuire": {
+                "autor": "Jeff Kubina",
+                "licenta": "CC BY-SA 2.0",
+                "sursa": "https://commons.wikimedia.org/wiki/File:Waiter_pouring_Zardetto_sparkling_Prosecco.jpg"
+            }
+        },
+        {
+            "cale_relativa": "vie_la_cules.jpg",
+            "nume_imag": "Vie la cules",
+            "alternativ": "Butuci de viță de vie la vremea culesului",
+            "descriere_imag": "Butuci bătrâni de viță de vie la vremea culesului.",
+            "intervale_ore": [[15,19], [8,11]],
+            "atribuire": {
+                "autor": "Ukawine2005",
+                "licenta": "CC BY 4.0",
+                "sursa": "https://commons.wikimedia.org/wiki/File:Ceruja_vine_in_harvest_season.jpg"
+            }
+        }
+    ]
+}

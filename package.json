@@ -1,0 +1,25 @@
+{
+	"name": "vin_ro",
+	"version": "1.0.0",
+	"description": "VinRo - magazin online de vinuri romanesti premium din crame romanesti",
+	"keywords": [
+		"vinuri romanesti",
+		"vinuri premium",
+		"degustari de vin",
+		"crame romanesti"
+	],
+	"license": "ISC",
+	"author": "Matei Osiceanu",
+	"type": "commonjs",
+	"main": "index.js",
+	"scripts": {
+		"test": "echo \"Error: no test specified\" && exit 1"
+	},
+	"dependencies": {
+		"bootstrap": "^5.3.9",
+		"ejs": "^7.0.2",
+		"express": "^5.3.0",
+		"sass": "^1.109.0",
+		"sharp": "^0.35.6"
+	}
+}

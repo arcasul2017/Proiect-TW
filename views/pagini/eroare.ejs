@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <%- include("../fragmente/head.ejs") %>
+    <meta name="keywords" content="vinuri românești, VinRo, eroare">
+    <meta name="description" content="VinRo - pagină de eroare.">
+    <title>VinRo - <%= locals.titlu %></title>
+</head>
+<body id="top">
+    <%- include("../fragmente/header.ejs") %>
+
+    <main>
+        <!-- titlul, textul si imaginea vin din locals (vezi afisareEroare() din index.js) -->
+        <div id="eroare">
+            <img src="<%= locals.imagine %>" alt="Imagine pentru eroare" width="400" height="400">
+            <section>
+                <h2><%= locals.titlu %></h2>
+                <p><%= locals.text %></p>
+                <p><a href="/">Înapoi la prima pagină</a></p>
+            </section>
+        </div>
+    </main>
+
+    <%- include("../fragmente/footer.ejs") %>
+</body>
+</html>

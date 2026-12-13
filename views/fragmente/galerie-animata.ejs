@@ -1,0 +1,12 @@
+        <!-- galeria animata (bonus): numar aleator de imagini, css generat din scss la fiecare cerere -->
+        <section id="sectiune-galerie-animata">
+            <h2>Galerie animată</h2>
+            <div id="galerie-animata">
+                <% for (let imag of locals.imaginiAnimate) { %>
+                    <figure>
+                        <img src="<%= imag.fisier %>" alt="<%= imag.alternativ %>" title="<%= imag.descriere_imag %>" width="480" height="320">
+                        <figcaption><%= imag.nume_imag %></figcaption>
+                    </figure>
+                <% } %>
+            </div>
+        </section>

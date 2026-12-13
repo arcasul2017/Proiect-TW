@@ -1,0 +1,54 @@
+// Customizarea Bootstrap cu schema cromatica VinRo (etapa 5).
+// Se compileaza automat in resurse/css/custom.css la pornirea serverului (compileazaScss din index.js).
+
+@use '../../node_modules/bootstrap/scss/bootstrap.scss' with (
+    // culori de background pentru temele "primary" si "secondary" (+ "light", "dark")
+    $primary: #6B342F,
+    $secondary: #FF988F,
+    $light: #F7EBEA,
+    $dark: #382624,
+
+    // culori de font
+    $body-color: #382624,
+    $headings-color: #6B342F,
+    $link-color: #6B342F,
+
+    // dimensiunile de ecran (mediu de la 700px, mare de la 1000px, ca in restul site-ului)
+    $grid-breakpoints: (
+        xs: 0,
+        sm: 500px,
+        md: 700px,
+        lg: 1000px,
+        xl: 1200px,
+        xxl: 1400px
+    ),
+    $container-max-widths: (
+        sm: 480px,
+        md: 680px,
+        lg: 960px,
+        xl: 1140px,
+        xxl: 1320px
+    ),
+
+    // razele de border
+    $border-radius: 0.6rem,
+    $border-radius-sm: 0.3rem,
+    $border-radius-lg: 1rem,
+
+    // dimensiunea headingurilor
+    $h1-font-size: 2.5rem,
+    $h2-font-size: 1.8rem,
+    $h3-font-size: 1.3rem,
+    $h4-font-size: 1.15rem,
+
+    // fontul implicit
+    $font-family-base: ("Lato", Arial, sans-serif),
+    $headings-font-family: ("Playfair Display", Georgia, serif),
+
+    // alte variabile
+    $body-bg: #F7EBEA,
+    $btn-font-weight: 700,
+    $alert-border-width: 2px,
+    $card-cap-bg: #6B342F,
+    $card-cap-color: #F7EBEA
+);

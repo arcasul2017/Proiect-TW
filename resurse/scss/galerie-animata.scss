@@ -1,0 +1,99 @@
+// Galeria animata (bonus etapa 5).
+// $nr-imagini este pus de server la fiecare cerere (vezi imaginiGalerieAnimata() din index.js);
+// valoarea de aici e folosita doar la compilarea de la pornirea serverului.
+@use "sass:math";
+
+$nr-imagini: 6 !default;
+$timp-imagine: 3s;                      // cat sta o imagine pe ecran (cu tot cu decupare)
+$timp-total: $nr-imagini * $timp-imagine;
+$procent-imagine: math.div(100%, $nr-imagini);
+$procent-decupare: $procent-imagine * 0.3;   // ultima parte din timpul imaginii = decuparea
+
+#sectiune-galerie-animata{
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+#galerie-animata{
+    position: relative;
+    width: 480px;
+    height: 360px;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 20px solid;
+    border-image: url("/resurse/img/galerie/butoaie_stejar.jpg") 30 round;
+    // bootstrap pune border-box pe toate elementele; aici latimea si inaltimea sunt fara border
+    box-sizing: content-box;
+
+    figure{
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        animation-name: decupare-galerie;
+        animation-duration: $timp-total;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+    }
+    img{
+        display: block;
+        width: 100%;
+        height: 320px;
+        min-width: 0;
+        max-width: none;
+        object-fit: cover;
+    }
+    figcaption{
+        height: 40px;
+        line-height: 40px;
+        font-style: normal;
+        background-color: #F7EBEA;
+        color: #382624;
+    }
+    // la hover animatia se opreste
+    &:hover figure{
+        animation-play-state: paused;
+    }
+}
+
+// fiecare imagine incepe cu o intarziere diferita (negativa, ca toate sa porneasca deodata)
+@for $i from 1 through $nr-imagini{
+    #galerie-animata figure:nth-child(#{$i}){
+        animation-delay: ($i - 1) * $timp-imagine - $timp-total;
+    }
+}
+
+// zona vizibila = doua triunghiuri care se ating pe diagonala secundara;
+// la decupare ele se micsoreaza spre coltul stanga-sus si spre coltul dreapta-jos
+@keyframes decupare-galerie{
+    0%{
+        z-index: $nr-imagini;
+        clip-path: polygon(0% 0%, 100% 0%, 0% 100%, 0% 0%, 100% 100%, 100% 0%, 0% 100%, 100% 100%);
+    }
+    #{$procent-imagine - $procent-decupare}{
+        clip-path: polygon(0% 0%, 100% 0%, 0% 100%, 0% 0%, 100% 100%, 100% 0%, 0% 100%, 100% 100%);
+    }
+    #{$procent-imagine}{
+        z-index: $nr-imagini;
+        clip-path: polygon(0% 0%, 0% 0%, 0% 0%, 0% 0%, 100% 100%, 100% 100%, 100% 100%, 100% 100%);
+    }
+    // dupa ce a disparut, imaginea trece sub celelalte si apare la loc (nu se vede, e acoperita);
+    // z-index creste treptat, asa ca imaginea urmatoare e mereu chiar sub cea curenta
+    #{$procent-imagine + 0.01%}{
+        z-index: 0;
+        clip-path: polygon(0% 0%, 100% 0%, 0% 100%, 0% 0%, 100% 100%, 100% 0%, 0% 100%, 100% 100%);
+    }
+    100%{
+        z-index: $nr-imagini - 1;
+        clip-path: polygon(0% 0%, 100% 0%, 0% 100%, 0% 0%, 100% 100%, 100% 0%, 0% 100%, 100% 100%);
+    }
+}
+
+// pe ecran mediu si mic galeria animata nu se afiseaza
+@media screen and (max-width: 1000px){
+    #sectiune-galerie-animata{
+        display: none;
+    }
+}

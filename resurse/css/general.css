@@ -175,7 +175,7 @@ main{
     padding-left:var(--padding-zona);
     margin-bottom:calc(var(--rs-spatiu) * 2);
 }
-#diverse>section:nth-child(even){
+#diverse>section:nth-of-type(even){
     border-left-color:var(--cl-highlight);
 }
 #diverse>section:last-child{
@@ -447,4 +447,31 @@ math mo{
 }
 #link-top:hover #tooltip-top{
     display:block;
+}
+
+/* ---------- pagina de eroare ---------- */
+#eroare{
+    display:flex;
+    align-items:center;
+    gap:var(--spatiu-grid);
+    background-color:var(--cl-fundal-zona);
+    border:1px solid var(--cl-border);
+    border-radius:var(--raza-colt);
+    padding:var(--padding-zona);
+}
+#eroare img{
+    width:30%;
+    min-width:150px;
+    max-width:300px;
+    height:auto;
+    border-radius:var(--raza-colt);
+}
+
+/* ---------- pagina despre ---------- */
+#pagina-despre{
+    background-color:var(--cl-fundal-zona);
+    border:1px solid var(--cl-border);
+    border-radius:var(--raza-colt);
+    box-shadow:0 0 0.4rem 0.05rem var(--cl-umbra);
+    padding:var(--padding-zona);
 }

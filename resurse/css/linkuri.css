@@ -1,0 +1,45 @@
+/* Stilizarea linkurilor (etapa 4, cerinta individuala "stilizare-linkuri") */
+
+body{
+    /* culoarea linkurilor vizitate (din schema cromatica) */
+    --cl-link-vizitat:var(--cl-corai);
+    /* culoarea petei care creste la hover */
+    --cl-pata:var(--cl-piersica);
+}
+
+/* linkurile vizitate din pagina si din footer (meniul si butoanele bootstrap raman cum sunt).
+   Taburile de deasupra iframe-ului (clasa "tab") au stilul lor in general.css (border, tranzitie),
+   de aceea sunt scoase din regulile de mai jos, la fel ca butoanele */
+main a:not(.btn):not(.tab):visited, footer a:visited{
+    color:var(--cl-link-vizitat);
+}
+
+/* linkurile externe: href incepe cu "http" */
+a[href^="http"]::before{
+    content:"⮳";
+    /* cu 50% mai mare decat fontul linkului */
+    font-size:1.5em;
+    margin-right:0.1em;
+    transition:color 0.5s linear;
+}
+a[href^="http"]:hover::before{
+    color:var(--cl-corai);
+}
+
+/* linkurile din continutul paginii: pata de culoare care creste din centru */
+main a:not(.btn):not(.tab){
+    background-image:radial-gradient(var(--cl-pata) 0%, var(--cl-pata) 40%, transparent 80%, transparent 100%);
+    background-position:center;
+    background-size:0 0;
+    background-repeat:no-repeat;
+    /* border transparent, ca la :active sa nu se miste textul */
+    border:1px solid transparent;
+    transition:background-size 0.5s linear;
+}
+main a:not(.btn):not(.tab):hover{
+    background-size:100% 100%;
+}
+/* la click apare un border in jurul linkului */
+main a:not(.btn):not(.tab):active{
+    border:1px solid var(--cl-inchisa);
+}

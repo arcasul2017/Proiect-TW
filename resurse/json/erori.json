@@ -1,0 +1,45 @@
+{
+    "cale_baza": "/resurse/img/erori",
+    "eroare_default": {
+        "titlu": "Eroare",
+        "text": "A apărut o eroare neprevăzută. Te rugăm să încerci din nou mai târziu.",
+        "imagine": "butoi.png"
+    },
+    "info_erori": [
+        {
+            "identificator": 404,
+            "status": true,
+            "titlu": "404 - Pagina nu a fost găsită",
+            "text": "Paharul e gol: pagina pe care o cauți nu există pe site-ul VinRo.",
+            "imagine": "pahar_gol.png"
+        },
+        {
+            "identificator": 403,
+            "status": true,
+            "titlu": "403 - Acces interzis",
+            "text": "Nu ai voie să vezi conținutul acestui folder. Sticla rămâne încuiată!",
+            "imagine": "sticla_lacat.png"
+        },
+        {
+            "identificator": 400,
+            "status": true,
+            "titlu": "400 - Cerere greșită",
+            "text": "Cererea trimisă către server nu este corectă (fișierele ejs nu se pot cere direct).",
+            "imagine": "pahar_varsat.png"
+        },
+        {
+            "identificator": 405,
+            "status": true,
+            "titlu": "405 - Metodă nepermisă",
+            "text": "Paginile VinRo acceptă deocamdată doar cereri GET. Site-ul nu are încă formulare care să trimită date.",
+            "imagine": "dop_x.png"
+        },
+        {
+            "identificator": 414,
+            "status": true,
+            "titlu": "414 - Adresă prea lungă",
+            "text": "Adresa cerută are mai mult de 300 de caractere, deci nu poate fi o pagină a site-ului VinRo.",
+            "imagine": "sticla_lunga.png"
+        }
+    ]
+}

@@ -87,7 +87,7 @@ img, picture, figure, figcaption, map, audio, video, iframe, embed, .container-i
     display:none;
 }
 /* textele si sectiunile care tin doar de elementele media ascunse */
-.descriere-media, #degustari, #harta{
+.descriere-media, #degustari, #harta, #video-presa{
     display:none;
 }
 
@@ -110,4 +110,29 @@ img, picture, figure, figcaption, map, audio, video, iframe, embed, .container-i
 a, main a, footer a{
     color:inherit;
     text-decoration:none;
+}
+/* nici linkurile vizitate nu sunt colorate (acelasi selector ca in linkuri.css, ca sa il suprascrie) */
+main a:not(.btn):not(.tab):visited, footer a:visited{
+    color:inherit;
+}
+/* butoanele bootstrap sunt tot linkuri, deci arata si ele ca textul obisnuit */
+main a.btn{
+    color:inherit;
+    background-color:transparent;
+    border:none;
+    padding:0;
+    font-weight:normal;
+}
+
+/* simbolul generat pentru linkurile externe nu apare la printare */
+a[href^="http"]::before{
+    content:none;
+}
+/* imaginea cu efect duotone e doar fundal, deci nu o printam */
+.duotone{
+    display:none;
+}
+/* galeriile sunt doar imagini, deci nu le printam */
+#galerie-statica, #sectiune-galerie-animata{
+    display:none;
 }

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <%- include("../fragmente/head.ejs") %>
+    <meta name="keywords" content="vinuri românești, crame românești, povestea VinRo, despre VinRo">
+    <meta name="description" content="Povestea magazinului VinRo: cum am început, ce crame românești am vizitat și cum ne poți contacta.">
+    <title>VinRo - Despre noi</title>
+</head>
+<body id="top">
+    <%- include("../fragmente/header.ejs") %>
+
+    <main>
+        <div id="pagina-despre">
+            <!-- reflexia titlului: al doilea element este o copie a primului, intoarsa si blurata -->
+            <div class="container-reflexie">
+                <h2 class="text-reflectat">Povestea VinRo</h2>
+                <p class="text-reflexie" aria-hidden="true">Povestea VinRo</p>
+            </div>
+
+            <section id="cum-am-inceput">
+                <h3>Cum am început</h3>
+                <p>
+                    VinRo a pornit în 2019 dintr-o pasiune simplă: <b>vinurile românești</b>. Am început prin a vizita
+                    <b>crame românești</b> mici din Dealu Mare, Târnave și Cotnari, unde am gustat vinuri care nu ajungeau
+                    aproape deloc în magazinele mari.
+                </p>
+                <p>
+                    În 2021 am deschis primul showroom în București, iar un an mai târziu am organizat prima
+                    <b>degustare de vin</b> pentru clienții noștri. Astăzi colaborăm cu peste 20 de crame.
+                </p>
+            </section>
+
+            <hr class="hr-sagetele">
+
+            <section id="ce-facem">
+                <h3>Ce facem</h3>
+                <!-- div cu imagine de fundal pe care se aplica efectul duotone -->
+                <div class="duotone" title="Butoaie de stejar într-o cramă parteneră"></div>
+                <ul>
+                    <li>alegem vinuri din loturi mici, direct de la producători;</li>
+                    <li>gustăm fiecare vin înainte să îl punem în magazin;</li>
+                    <li>organizăm degustări de vin și tururi de cramă.</li>
+                </ul>
+            </section>
+
+            <hr class="hr-sagetele">
+
+            <section id="contact">
+                <h3>Contact</h3>
+                <p>
+                    Ne găsești în showroom-ul din București, de luni până vineri între 10:00 și 19:00.
+                    Adresa, telefonul și e-mailul sunt în partea de jos a paginii.
+                </p>
+                <p>
+                    Pentru mai multe informații despre viticultura din România poți citi și articolul de pe
+                    <a href="https://ro.wikipedia.org/wiki/Viticultura_%C3%AEn_Rom%C3%A2nia">Wikipedia</a>.
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <%- include("../fragmente/footer.ejs") %>
+</body>
+</html>

@@ -1,0 +1,19 @@
+/* Videoclipul cu track-uri (etapa 4, cerinta individuala "video-vtt") */
+
+#video-presa video{
+    display:block;
+    /* latime in procente, cu minim si maxim */
+    width:70%;
+    min-width:260px;
+    max-width:720px;
+    height:auto;
+    border:0.25rem solid var(--cl-baza);
+    border-radius:var(--raza-colt);
+}
+
+/* textul subtitrarilor: fundal transparent, text alb, umbra neagra */
+::cue{
+    background-color:transparent;
+    color:white;
+    text-shadow:0.1em 0.1em 0.15em black, -0.1em -0.1em 0.15em black;
+}

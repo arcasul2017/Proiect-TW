@@ -1,0 +1,101 @@
+/* Galeria statica (etapa 5) */
+
+#galerie-statica{
+    margin-top:var(--spatiu-grid);
+    background-color:var(--cl-fundal-zona);
+    border:1px solid var(--cl-border);
+    border-radius:var(--raza-colt);
+    box-shadow:0 0 0.4rem 0.05rem var(--cl-umbra);
+    padding:var(--padding-zona);
+}
+
+#grid-galerie{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:var(--spatiu-grid);
+    /* contorul pentru indexul imaginilor */
+    counter-reset:nr-imagine;
+}
+
+/* zig-zag: pe fiecare rand e un loc liber, care se muta pe coloanele 1, 2, 3, 2, 1, 2, 3...
+   forma se repeta din 8 in 8 imagini (4 randuri) */
+#grid-galerie figure:nth-child(8n+1){
+    grid-column:2;
+}
+#grid-galerie figure:nth-child(8n+4){
+    grid-column:3;
+}
+#grid-galerie figure:nth-child(8n+7){
+    grid-column:1;
+}
+#grid-galerie figure:nth-child(8n){
+    grid-column:3;
+}
+
+#grid-galerie figure{
+    /* flex pe coloana, ca descrierea sa umple restul figurii */
+    display:flex;
+    flex-direction:column;
+    margin:0;
+    overflow:hidden;
+    border:1px solid var(--cl-border);
+    border-radius:var(--raza-colt);
+}
+#grid-galerie img{
+    display:block;
+    width:100%;
+    height:auto;
+    min-width:0;
+    max-width:none;
+    /* initial imaginea are stralucire slaba */
+    filter:brightness(50%);
+    transition:filter 1.2s linear;
+}
+#grid-galerie figcaption{
+    counter-increment:nr-imagine;
+    flex-grow:1;
+    padding:var(--rs-spatiu-mic);
+    text-align:center;
+    font-style:normal;
+    color:var(--cl-text);
+    background-color:var(--cl-pal);
+    transition:color 1.2s linear, background-color 1.2s linear;
+}
+/* indexul la inceputul descrierii: 01, 02, 03... */
+#grid-galerie figcaption::before{
+    content:counter(nr-imagine, decimal-leading-zero) ". ";
+    font-weight:bold;
+}
+.atribuire{
+    display:block;
+    font-size:0.7rem;
+}
+.atribuire a{
+    color:inherit;
+}
+
+/* tranzitia la hover (1s si 200ms) */
+#grid-galerie figure:hover img{
+    filter:brightness(100%);
+}
+#grid-galerie figure:hover figcaption{
+    color:var(--cl-text-deschis);
+    background-color:var(--cl-baza);
+}
+
+/* ecran mediu: 2 coloane, fara locuri libere */
+@media screen and (max-width:1000px){
+    #grid-galerie{
+        grid-template-columns:repeat(2, 1fr);
+    }
+    #grid-galerie figure:nth-child(n){
+        grid-column:auto;
+    }
+}
+
+/* ecran mic: o singura coloana */
+@media screen and (max-width:700px){
+    #grid-galerie{
+        grid-template-columns:1fr;
+    }
+}
